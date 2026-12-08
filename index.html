@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starter Rhythm</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <h1>Starter Rhythm</h1>
+        <p class="subtitle">quiet sourdough feeding &amp; rise log &mdash; local-only</p>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Log a Feeding</h2>
+        <form id="feeding-form" novalidate>
+          <div class="field">
+            <label for="feed-time">Date &amp; Time</label>
+            <input type="datetime-local" id="feed-time" name="feedTime" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="starter-g">Starter (g)</label>
+              <input type="number" id="starter-g" name="starterG" min="1" step="1" value="30" required>
+            </div>
+            <div class="field">
+              <label for="flour-g">Flour (g)</label>
+              <input type="number" id="flour-g" name="flourG" min="1" step="1" value="60" required>
+            </div>
+            <div class="field">
+              <label for="water-g">Water (g)</label>
+              <input type="number" id="water-g" name="waterG" min="1" step="1" value="60" required>
+            </div>
+          </div>
+
+          <div id="ratio-preview" class="ratio-preview" aria-live="polite">
+            Ratio 1 : 2.0 : 2.0 &middot; 100% hydration
+          </div>
+
+          <div class="field">
+            <label for="flour-blend">Flour Blend</label>
+            <input type="text" id="flour-blend" name="flourBlend" placeholder="e.g. 80% bread, 20% rye">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ambient-temp">Ambient (&deg;C)</label>
+              <input type="number" id="ambient-temp" name="ambientTemp" step="0.5" value="22.0">
+            </div>
+            <div class="field">
+              <label for="peak-rise">Peak Rise (&times;)</label>
+              <input type="number" id="peak-rise" name="peakRise" min="1" max="5" step="0.1" value="2.5">
+            </div>
+            <div class="field">
+              <label for="hours-to-peak">Peak (hrs)</label>
+              <input type="number" id="hours-to-peak" name="hoursToPeak" min="0.5" max="24" step="0.5" value="5.5">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="feed-notes">Notes</label>
+            <textarea id="feed-notes" name="notes" rows="2" placeholder="aroma, dome shape, crumbler..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Record feeding</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="right-column">
+        <section class="card curve-card" aria-labelledby="curve-heading">
+          <div class="card-header">
+            <h2 id="curve-heading">Rise &amp; Fall Curve</h2>
+            <span id="curve-meta" class="muted-meta">latest jar</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="rise-canvas" width="640" height="280" aria-label="Sourdough starter rise and fall fermentation curve"></canvas>
+          </div>
+          <p id="curve-caption" class="curve-caption">Estimated fermentation arc based on peak rise and hours to peak.</p>
+        </section>
+
+        <section class="card log-card" aria-labelledby="log-heading">
+          <div class="card-header">
+            <h2 id="log-heading">Recent Feedings</h2>
+            <button type="button" id="clear-log-btn" class="btn-ghost">Clear all</button>
+          </div>
+          <p id="empty-state" class="empty-state">No feedings logged yet. Record your first jar on the left.</p>
+          <ul id="feeding-list" class="feeding-list" aria-live="polite"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Stored quietly in your browser&rsquo;s localStorage. Nothing leaves this page.</p>
+    </footer>
+  </div>
+</body>
+</html>
