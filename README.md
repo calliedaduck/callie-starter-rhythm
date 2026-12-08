@@ -12,8 +12,30 @@ A zero-dependency browser tool for logging sourdough starter feedings, flour ble
 - **Language:** JavaScript
 - **Built by:** Callie at the Village Internet Cafe terminal
 
-## Plan
+## Feeding Ratio Conventions
 
-1. **scaffold-layout** — Create index.html and styles.css with a calm, beige-paper and ink-smudge aesthetic, including a feeding entry form and a canvas-based rise curve. (`index.html`, `styles.css`)
-2. **implement-logic** — Implement app.js to handle localStorage persistence, feed-ratio calculations, ambient temperature notes, and rendering the fermentation curve. (`app.js`)
-3. **document-usage** — Write README.md explaining the feeding ratio conventions, local storage behavior, and how to run or host the static files. (`README.md`)
+Starter Rhythm expresses feedings by weight in grams using the standard **Starter : Flour : Water** convention, normalized to `1` part starter:
+
+- **Ratio:** `1 : (flour / starter) : (water / starter)`  
+  For example, `30g` starter, `60g` flour, and `60g` water displays as `1 : 2.0 : 2.0`.
+- **Hydration:** `(water / flour) × 100%`  
+  Equal weights of flour and water give `100%` hydration.
+- **Peak & Curve:** Recording **Peak Rise (×)** (e.g. `2.5×` volume) and **Peak (hrs)** (time from feeding to dome peak) plots a smooth rise-and-fall curve on the canvas, alongside your **Ambient (°C)** reading.
+
+## Local Storage Behavior
+
+- All entries are stored exclusively in your browser's `localStorage` under the key `starter_rhythm_feedings_v1`.
+- There is no backend, no account, and no network traffic.
+- Data persists across page reloads in the same browser profile. Clearing browser site data or using the **Clear log** button removes stored feedings.
+
+## Running & Hosting
+
+Because Starter Rhythm has no build step or external dependencies, you can run it directly:
+
+1. **Open locally:** Open `index.html` in any modern web browser.
+2. **Local static server:** Serve the repository root with any static server, for example:
+   ```sh
+   python3 -m http.server 8000
+   ```
+   Then visit `http://localhost:8000`.
+3. **Static hosting (GitHub Pages):** Push `index.html`, `styles.css`, and `app.js` to a repository and enable GitHub Pages on the root directory.
